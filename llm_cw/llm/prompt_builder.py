@@ -10,10 +10,7 @@ class PromptBuilder:
     ) -> str:
         known_letters = clue.positional_constraints or {}
 
-        pattern = "".join(
-            known_letters.get(i, "_")
-            for i in range(clue.length)
-        )
+        pattern = "".join(known_letters.get(i, "_") for i in range(clue.length))
 
         prompt = f"""
 You are an expert crossword puzzle solver.
@@ -28,8 +25,7 @@ Known letters: {pattern}
 
         if context:
             examples = "\n".join(
-                f"- Clue: {doc.clue}\n  Answer: {doc.answer}"
-                for doc in context
+                f"- Clue: {doc.clue}\n  Answer: {doc.answer}" for doc in context
             )
 
             prompt += f"""

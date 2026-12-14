@@ -15,6 +15,7 @@ class CrosswordClueDocument(NoSQLBaseDocument["CrosswordClueDocument"]):
     class Settings:
         name = "crossword_clues"
 
+
 class CrosswordAnswerDocument(NoSQLBaseDocument["CrosswordAnswerDocument"]):
     text: str
     across_down: AcrossDown
@@ -23,9 +24,8 @@ class CrosswordAnswerDocument(NoSQLBaseDocument["CrosswordAnswerDocument"]):
     class Settings:
         name = "crossword_answers"
 
-class CrosswordDocument(
-    NoSQLBaseDocument["CrosswordDocument"]
-):
+
+class CrosswordDocument(NoSQLBaseDocument["CrosswordDocument"]):
     clue_data: SolverClueInput
     answer_data: SolverAnswer
     puzzle_data: CrosswordPuzzleData
@@ -33,18 +33,20 @@ class CrosswordDocument(
     class Settings:
         name = "cw_clue_answer"
 
+
 class CleanCrosswordDocument(CrosswordDocument):
     cleaned_clue_text: str
     cleaned_answer_text: str
 
-    is_clean: bool=True
+    is_clean: bool = True
 
     class Settings:
         name = "cw_clean"
 
+
 class EmbeddedCrosswordDocument(CleanCrosswordDocument):
     clue_embedding: list[float] | None
     answer_embedding: list[float] | None
-    
+
     class Settings:
         name = "cw_embedded"

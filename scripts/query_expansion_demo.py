@@ -5,7 +5,8 @@ from llm_cw.domain.queries import CrosswordQuery
 from llm_cw.preprocessing.embedding import embed_queries
 from llm_cw.rag.query_expansion import QueryExpansion
 
-#TODO: add embedding to expander
+# TODO: add embedding to expander
+
 
 def main():
 
@@ -36,20 +37,17 @@ def main():
         print(f"{i}. {embedded_query.content}")
 
         results = EmbeddedCrosswordDocument.vector_search(
-            embedding=embedded_query.embedding,
-            limit=3
+            embedding=embedded_query.embedding, limit=3
         )
         matches = []
         for result in results:
-
             score = result["score"]
 
             matches.append((score, result))
 
         print("TOP 3 SIMILAR CLUES")
-        
-        for score, doc in matches[:3]:
 
+        for score, doc in matches[:3]:
             print(
                 f"CLUE: {doc['cleaned_clue_text']} | "
                 f"ANSWER: {doc['cleaned_answer_text']} | "

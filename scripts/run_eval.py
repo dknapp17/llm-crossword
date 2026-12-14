@@ -1,10 +1,10 @@
-
 import concurrent.futures
 
 import llm_cw.domain.evaluation as eval
 from llm_cw.rag.retriever import ContextRetriever
 
 EVAL_PATH = "llm_cw/eval/eval_dataset.json"
+
 
 def evaluate_example(ex, retriever):
 
@@ -26,10 +26,7 @@ def evaluate_example(ex, retriever):
     reranked_ids = [d.id for d in reranked_docs]
     rerank_rank = eval.rank_of(ex.document_id, reranked_ids)
 
-
-    predicted_answer = (
-        reranked_docs[0].cleaned_answer_text if reranked_docs else ""
-    )
+    predicted_answer = reranked_docs[0].cleaned_answer_text if reranked_docs else ""
 
     return {
         "example_id": ex.document_id,
@@ -41,20 +38,17 @@ def evaluate_example(ex, retriever):
         "correct_answer": ex.answer,
     }
 
+
 def main():
 
     dataset = eval.load_eval_dataset(EVAL_PATH)
     retriever = ContextRetriever()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
-        futures = [
-            executor.submit(evaluate_example, ex, retriever)
-            for ex in dataset
-        ]
+        futures = [executor.submit(evaluate_example, ex, retriever) for ex in dataset]
 
         results = [
-            future.result()
-            for future in concurrent.futures.as_completed(futures)
+            future.result() for future in concurrent.futures.as_completed(futures)
         ]
     metrics = eval.compute_metrics(results)
 

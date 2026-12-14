@@ -11,9 +11,9 @@ class Reranker(RAGStep):
 
         self._model = CrossEncoderModelSingleton()
 
-    def generate(self, query: CrosswordQuery, 
-                 docs: list[VectorSearchResult], 
-                 keep_top_k: int) -> list[VectorSearchResult]:
+    def generate(
+        self, query: CrosswordQuery, docs: list[VectorSearchResult], keep_top_k: int
+    ) -> list[VectorSearchResult]:
         if self._mock:
             return docs
 

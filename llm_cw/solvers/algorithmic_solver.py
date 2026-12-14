@@ -4,7 +4,6 @@ from llm_cw.solvers.solver import BaseSolver
 
 
 class AlgorithmicSolver(BaseSolver):
-
     def __init__(self, wordlist: WordList):
         self.wordlist = wordlist
 
@@ -16,9 +15,7 @@ class AlgorithmicSolver(BaseSolver):
         return self._generate_answer(words)
 
     def _filter_by_constraints(
-        self,
-        words: list[str],
-        constraints: dict[int, str] | None
+        self, words: list[str], constraints: dict[int, str] | None
     ) -> list[str]:
 
         if not constraints:
@@ -36,10 +33,6 @@ class AlgorithmicSolver(BaseSolver):
 
     def _generate_answer(self, words: list[str]) -> list[SolverAnswer]:
         return [
-            SolverAnswer(
-                text=w.upper(),
-                length=len(w),
-                positional_text={}
-            )
+            SolverAnswer(text=w.upper(), length=len(w), positional_text={})
             for w in words
         ][0]

@@ -48,11 +48,14 @@ class EmbeddingModelSingleton:
 
 embedding_model = EmbeddingModelSingleton()
 
-def embed_text(text:str) -> str:
+
+def embed_text(text: str) -> str:
     return embedding_model(text)
+
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     return embedding_model(texts)
+
 
 def embed_documents(
     documents: list[CleanCrosswordDocument],
@@ -70,21 +73,21 @@ def embed_documents(
                 cleaned_answer_text=doc.cleaned_answer_text,
                 is_clean=doc.is_clean,
                 clue_embedding=embed_text(doc.cleaned_clue_text),
-                answer_embedding=embed_text(doc.cleaned_answer_text)
+                answer_embedding=embed_text(doc.cleaned_answer_text),
             )
         )
 
     return embedded_docs
 
+
 def embed_query(query: CrosswordQuery) -> EmbeddedCrosswordQuery:
 
-
     embedded_query = EmbeddedCrosswordQuery(
-        content=query.content,
-        embedding=embed_text(query.content)
+        content=query.content, embedding=embed_text(query.content)
     )
 
     return embedded_query
+
 
 def embed_queries(
     queries: list[CrosswordQuery],
@@ -95,8 +98,7 @@ def embed_queries(
     for query in queries:
         embedded_queries.append(
             EmbeddedCrosswordQuery(
-                content=query.content,
-                embedding=embed_text(query.content)
+                content=query.content, embedding=embed_text(query.content)
             )
         )
 
@@ -110,7 +112,7 @@ class CrossEncoderModelSingleton:
         device: str = settings.RAG_MODEL_DEVICE,
     ) -> None:
         """
-        A singleton class that provides a pre-trained cross-encoder model for scoring 
+        A singleton class that provides a pre-trained cross-encoder model for scoring
         pairs of input text.
         """
 
@@ -123,9 +125,9 @@ class CrossEncoderModelSingleton:
         )
         self._model.model.eval()
 
-    def __call__(self, 
-                 pairs: list[tuple[str, str]], 
-                 to_list: bool = True) -> NDArray[np.float32] | list[float]:
+    def __call__(
+        self, pairs: list[tuple[str, str]], to_list: bool = True
+    ) -> NDArray[np.float32] | list[float]:
         scores = self._model.predict(pairs)
 
         if to_list:

@@ -8,5 +8,4 @@ class LLMClient(Protocol):
         self,
         prompt: str,
         response_schema: type[BaseModel],
-    ) -> BaseModel:
-        ...
+    ) -> BaseModel: ...

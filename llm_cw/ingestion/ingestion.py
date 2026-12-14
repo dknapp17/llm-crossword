@@ -19,7 +19,6 @@ from llm_cw.domain.documents import CrosswordDocument
 
 
 class CrosswordClueAnswerParser:
-
     def parse(
         self,
         html_cluebox: Tag,
@@ -59,7 +58,6 @@ class CrosswordClueAnswerParser:
         clue_answer_pairs = []
 
         for idx in range(0, len(children), 2):
-
             clue_num = int(children[idx].text.strip())
 
             clue_container = children[idx + 1]
@@ -97,7 +95,7 @@ class CrosswordClueAnswerParser:
     ) -> str:
 
         clue_text = clue_container.get_text().strip()
-        
+
         return clue_text.rsplit(":", 1)[0].strip()
 
     def _extract_answer_text(
@@ -114,7 +112,6 @@ class CrosswordClueAnswerParser:
 
 
 class CrosswordGridParser:
-
     def parse(self, html_table: Tag) -> CrosswordGrid:
 
         self._validate_table(html_table)
@@ -143,10 +140,7 @@ class CrosswordGridParser:
         rows,
     ) -> list[list[CrosswordGridSquare]]:
 
-        return [
-            self._parse_row(row, row_idx)
-            for row_idx, row in enumerate(rows)
-        ]
+        return [self._parse_row(row, row_idx) for row_idx, row in enumerate(rows)]
 
     def _parse_row(
         self,
@@ -177,11 +171,7 @@ class CrosswordGridParser:
             row=row_idx,
             col=col_idx,
             isblack=is_black,
-            solution_text=(
-                None
-                if is_black
-                else self._extract_letter(cell)
-            ),
+            solution_text=(None if is_black else self._extract_letter(cell)),
             clue_num=self._extract_clue_num(cell),
         )
 
@@ -209,8 +199,7 @@ class CrosswordGridParser:
                 return text
 
         raise ValueError(
-            f"Could not extract letter from cell. "
-            f"Available HTML: {str(cell)[:200]}"
+            f"Could not extract letter from cell. Available HTML: {str(cell)[:200]}"
         )
 
     def _extract_clue_num(
@@ -225,7 +214,6 @@ class CrosswordGridParser:
             return int(num_text) if num_text else None
 
         return None
-
 
 
 def extract_word_from_grid(
@@ -262,6 +250,7 @@ def extract_word_from_grid(
 
     return length + 1, positional_text
 
+
 def construct_url_from_date(puzzle_date: datetime) -> str:
     year = str(puzzle_date.year)
     month = str(puzzle_date.month)
@@ -269,12 +258,14 @@ def construct_url_from_date(puzzle_date: datetime) -> str:
 
     return f"https://www.xwordinfo.com/Crossword?date={month}/{day}/{year}"
 
+
 def construct_puzzle_data_from_date(puzzle_date: datetime) -> CrosswordPuzzleData:
     return CrosswordPuzzleData(
         puzzle_date=puzzle_date,
         puzzle_dow=puzzle_date.weekday(),
-        puzzle_url=construct_url_from_date(puzzle_date)
+        puzzle_url=construct_url_from_date(puzzle_date),
     )
+
 
 def fetch_crossword_page(
     url: str,
@@ -299,17 +290,18 @@ def fetch_crossword_page(
 
     return BeautifulSoup(response.text, features="html.parser")
 
-def build_docs(clue_answer_pairs: list[CrosswordClueAnswerPair],
-               grid: CrosswordGrid,
-               puzzle_data: CrosswordPuzzleData
-    ) -> list[CrosswordDocument]:
+
+def build_docs(
+    clue_answer_pairs: list[CrosswordClueAnswerPair],
+    grid: CrosswordGrid,
+    puzzle_data: CrosswordPuzzleData,
+) -> list[CrosswordDocument]:
     docs = []
     for pair in clue_answer_pairs:
         clue_num = pair.crossword_clue.clue_num
         start_square = grid.get_by_clue_num(clue_num)
 
         if pair.crossword_clue.across_down == "across":
-
             length, positional_text = extract_word_from_grid(
                 grid,
                 start_square.row,
@@ -317,7 +309,6 @@ def build_docs(clue_answer_pairs: list[CrosswordClueAnswerPair],
                 delta_row=0,
                 delta_col=1,
             )
-
 
         else:
             length, positional_text = extract_word_from_grid(
@@ -329,10 +320,10 @@ def build_docs(clue_answer_pairs: list[CrosswordClueAnswerPair],
             )
 
         solver_answer = SolverAnswer(
-                text=pair.crossword_answer.text,
-                length=length,
-                positional_text=positional_text,
-            )
+            text=pair.crossword_answer.text,
+            length=length,
+            positional_text=positional_text,
+        )
 
         solver_clue_input = SolverClueInput(
             text=pair.crossword_clue.text,
@@ -341,19 +332,17 @@ def build_docs(clue_answer_pairs: list[CrosswordClueAnswerPair],
         )
 
         docs.append(to_document(solver_clue_input, solver_answer, puzzle_data))
-        
+
     return docs
 
+
 def to_document(
-        clue: SolverClueInput,
-        answer: SolverAnswer,
-        puzzle_data: CrosswordPuzzleData
-    ) -> CrosswordDocument:
+    clue: SolverClueInput, answer: SolverAnswer, puzzle_data: CrosswordPuzzleData
+) -> CrosswordDocument:
     return CrosswordDocument(
-        clue_data=clue,
-        answer_data=answer,
-        puzzle_data=puzzle_data
+        clue_data=clue, answer_data=answer, puzzle_data=puzzle_data
     )
+
 
 def ingest_crossword(
     puzzle_date: datetime,
@@ -383,6 +372,7 @@ def ingest_crossword(
         grid=grid,
         puzzle_data=puzzle_data,
     )
+
 
 HEADERS = {
     "User-Agent": (

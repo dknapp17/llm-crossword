@@ -70,7 +70,8 @@ def compute_metrics(results: list[dict]) -> dict:
 
     def recall_at(k: int) -> float:
         return sum(
-            1 for r in results
+            1
+            for r in results
             if r["retrieval_rank"] is not None and r["retrieval_rank"] <= k
         ) / len(results)
 
@@ -82,9 +83,9 @@ def compute_metrics(results: list[dict]) -> dict:
         return total / len(results)
 
     accuracy = sum(
-        1 for r in results
-        if r["predicted_answer"].strip().lower()
-        == r["correct_answer"].strip().lower()
+        1
+        for r in results
+        if r["predicted_answer"].strip().lower() == r["correct_answer"].strip().lower()
     ) / len(results)
 
     return {

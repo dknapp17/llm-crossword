@@ -1,4 +1,3 @@
-
 import atexit
 import hashlib
 from pathlib import Path
@@ -16,12 +15,7 @@ def display_puzzle(uploaded_file) -> None:
     puzzle_bytes = uploaded_file.getvalue()
 
     # Save the puzzle beside the Exolve embedder.
-    exolve_dir = (
-        Path(__file__).resolve().parents[2]
-        / "app"
-        / "static"
-        / "exolve"
-    )
+    exolve_dir = Path(__file__).resolve().parents[2] / "app" / "static" / "exolve"
     puzzle_name = f"{hashlib.sha256(puzzle_bytes).hexdigest()[:16]}.puz"
     # Remove files from previous uploads.
     for old_puzzle in exolve_dir.glob("*.puz"):
@@ -37,13 +31,9 @@ def display_puzzle(uploaded_file) -> None:
     )
     return result
 
+
 def cleanup_puz_files() -> None:
-    exolve_dir = (
-        Path(__file__).resolve().parents[2]
-        / "app"
-        / "static"
-        / "exolve"
-    )
+    exolve_dir = Path(__file__).resolve().parents[2] / "app" / "static" / "exolve"
     for puzzle_file in exolve_dir.glob("*.puz"):
         puzzle_file.unlink()
 
