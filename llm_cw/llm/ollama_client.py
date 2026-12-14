@@ -15,7 +15,7 @@ class OllamaClient:
             model=self.model,
             prompt=prompt,
             format=response_schema.model_json_schema(),
-            think=False
+            think=False,
         )
 
         return response_schema.model_validate_json(response["response"])

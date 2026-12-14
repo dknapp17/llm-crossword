@@ -19,7 +19,7 @@ class ContextRetriever:
         k: int = 3,
         expand_to_n_queries: int = 3,
         expand=False,
-        rerank=False
+        rerank=False,
     ) -> list[VectorSearchResult]:
 
         query_model = CrosswordQuery.from_str(query)
@@ -32,7 +32,6 @@ class ContextRetriever:
             )
 
             with concurrent.futures.ThreadPoolExecutor() as executor:
-
                 search_tasks = [
                     executor.submit(
                         self._search,
@@ -52,7 +51,7 @@ class ContextRetriever:
                 k=k,
             )
         # dedupe by mongo _id
-        #TODO: put this in a function
+        # TODO: put this in a function
         seen = set()
         deduped = []
 
@@ -63,7 +62,7 @@ class ContextRetriever:
             deduped.append(doc)
 
         n_k_documents = deduped
-       
+
         if len(n_k_documents) > 0 and rerank:
             k_documents = self.rerank(
                 query=query_model,
@@ -75,38 +74,31 @@ class ContextRetriever:
 
         return k_documents
 
-    def _search(
-        self,
-        query: CrosswordQuery,
-        k: int = 3
-    ) -> list[VectorSearchResult]:
+    def _search(self, query: CrosswordQuery, k: int = 3) -> list[VectorSearchResult]:
         # assert k >= 3, "k should be >= 3"
         embedded_query: EmbeddedCrosswordQuery = embed_query(query)
 
         raw_results = EmbeddedCrosswordDocument.vector_search(
-            embedding=embedded_query.embedding,
-            limit=k
+            embedding=embedded_query.embedding, limit=k
         )
         results: list[VectorSearchResult] = [
-            VectorSearchResult.from_mongo(doc)
-            for doc in raw_results
+            VectorSearchResult.from_mongo(doc) for doc in raw_results
         ]
 
         return results
-    
-    
-    def rerank(self,
-               query: str | CrosswordQuery, 
-               docs: list[VectorSearchResult], 
-               keep_top_k: int=3
-        ) -> list[VectorSearchResult]:
-        
+
+    def rerank(
+        self,
+        query: str | CrosswordQuery,
+        docs: list[VectorSearchResult],
+        keep_top_k: int = 3,
+    ) -> list[VectorSearchResult]:
+
         if isinstance(query, str):
             query = CrosswordQuery.from_str(query)
 
-        reranked_documents = self._reranker.generate(query=query, 
-                                                     docs=docs, 
-                                                     keep_top_k=keep_top_k
+        reranked_documents = self._reranker.generate(
+            query=query, docs=docs, keep_top_k=keep_top_k
         )
 
         return reranked_documents

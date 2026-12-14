@@ -1,8 +1,9 @@
 from llm_cw.domain.documents import CleanCrosswordDocument, CrosswordDocument
 
 
-def clean_text(text:str) -> str:
+def clean_text(text: str) -> str:
     return text
+
 
 def clean_documents(
     documents: list[CrosswordDocument],

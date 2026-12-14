@@ -14,11 +14,11 @@ class ExolveController:
         )
 
         return dropdown.locator('[data-baseweb="select"]').inner_text()
-    
+
     def get_solver_config(self) -> SolverConfig:
         model = self._read_streamlit_dropdown("Model")
         st_retrieval = self._read_streamlit_dropdown("Retrieval")
-        if st_retrieval == 'RAG':
+        if st_retrieval == "RAG":
             retrieval = True
         else:
             retrieval = False
@@ -39,19 +39,15 @@ class ExolveController:
         label = self.frame.locator("#xlv2-curr-clue-label").inner_text()
 
         number = int(label.split("a")[0].split("d")[0])
-        direction = (
-            AcrossDown.ACROSS if "a" in label else AcrossDown.DOWN
-        )
+        direction = AcrossDown.ACROSS if "a" in label else AcrossDown.DOWN
 
         return number, direction
 
     def is_current_clue_filled(self) -> bool:
-        return self.frame.locator(
-            "#xlv2-curr-clue-label"
-        ).evaluate(
+        return self.frame.locator("#xlv2-curr-clue-label").evaluate(
             "(element) => element.classList.contains('xlv-solved')"
         )
-    
+
     def select_next_incomplete_clue(self) -> bool:
         while True:
             self.select_next_clue()
@@ -59,7 +55,7 @@ class ExolveController:
 
             if not is_solved:
                 return True
-    
+
     def read_current_clue(self) -> SolverClueInput:
         number, direction = self._read_current_clue_id()
         clue_text = self.frame.locator(
@@ -89,7 +85,7 @@ class ExolveController:
     def enter_answer(self, answer: str) -> None:
         grid_input = self.frame.locator("#xlv2-grid-input")
         # Add a delay of 100ms between key presses
-        grid_input.press_sequentially(answer, delay=100)  
+        grid_input.press_sequentially(answer, delay=100)
 
     def is_puzzle_filled(self) -> bool:
         filled = int(self.frame.locator("#xlv2-status-num-filled").text_content())

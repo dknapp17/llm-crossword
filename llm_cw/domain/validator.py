@@ -9,31 +9,29 @@ nlp = spacy.load("en_core_web_sm")
 
 # utility functions
 
+
 def _validate_positional_constraints(
-            answer_text: str,
-            positional_constraints: dict[int: str]) -> bool:
-        
-        answer = answer_text.upper()
+    answer_text: str, positional_constraints: dict[int:str]
+) -> bool:
 
-        for position, expected_char in positional_constraints.items():
-            if position < 0 or position >= len(answer):
-                return False
+    answer = answer_text.upper()
 
-            if answer[position] != expected_char.upper():
-                return False
+    for position, expected_char in positional_constraints.items():
+        if position < 0 or position >= len(answer):
+            return False
 
-        return True
+        if answer[position] != expected_char.upper():
+            return False
+
+    return True
+
 
 def _validate_grammatical_number(clue_text: str, answer_text: str) -> bool:
     clue_doc = nlp(clue_text)
     answer_doc = nlp(answer_text)
 
     clue_root = next(
-        (
-            token
-            for token in clue_doc
-            if token.pos_ == "NOUN" and token.dep_ == "ROOT"
-        ),
+        (token for token in clue_doc if token.pos_ == "NOUN" and token.dep_ == "ROOT"),
         None,
     )
 
@@ -56,8 +54,10 @@ def _validate_grammatical_number(clue_text: str, answer_text: str) -> bool:
     answer_number = answer_root.morph.get("Number")
 
     return clue_number == answer_number
-        
+
+
 # validator objects
+
 
 class BaseValidator(ABC):
     @abstractmethod
@@ -88,9 +88,9 @@ class PositionalConstraintValidator(BaseValidator):
     ) -> bool:
 
         return _validate_positional_constraints(
-            answer.text,
-            clue.positional_constraints
+            answer.text, clue.positional_constraints
         )
+
 
 class GrammaticalNumberValidator(BaseValidator):
     def validate(
@@ -99,10 +99,8 @@ class GrammaticalNumberValidator(BaseValidator):
         answer: SolverAnswer,
     ) -> bool:
 
-        return _validate_grammatical_number(
-            clue.text,
-            answer.text
-        )
+        return _validate_grammatical_number(clue.text, answer.text)
+
 
 class AnswerValidator:
     def __init__(self, validators: list[BaseValidator]):

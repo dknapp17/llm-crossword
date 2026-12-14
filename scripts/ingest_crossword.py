@@ -21,9 +21,7 @@ def iter_dates(start: datetime, end: datetime):
 def main():
     try:
         if len(sys.argv) < 3:
-            raise ValueError(
-                "Usage: python ingest_crossword.py YYYY-MM-DD YYYY-MM-DD"
-            )
+            raise ValueError("Usage: python ingest_crossword.py YYYY-MM-DD YYYY-MM-DD")
 
         start_date = parse_date(sys.argv[1])
         end_date = parse_date(sys.argv[2])
@@ -45,7 +43,6 @@ def main():
                 print(f"Inserted {len(docs)} documents")
                 total_docs += len(docs)
                 time.sleep(5)
-                
 
             except Exception as e:
                 print(f"\n❌ Failed ingestion for {puzzle_date.date()}")
@@ -54,7 +51,7 @@ def main():
                 continue
 
         print(f"\nDone. Total inserted: {total_docs}")
-        
+
     except Exception as e:
         print(f"Failed ingestion run: {e}")
         raise

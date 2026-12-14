@@ -87,14 +87,11 @@ class NoSQLBaseDocument(BaseModel, ABC, Generic[T]):
     def find(cls: Type[T], **filters) -> list[T]:
         collection = _database[cls.get_collection_name()]
         try:
-            return [
-                cls.from_mongo(doc)
-                for doc in collection.find(filters)
-            ]
+            return [cls.from_mongo(doc) for doc in collection.find(filters)]
         except errors.PyMongoError:
             logger.exception("Failed to query documents")
             return []
-        
+
     @classmethod
     def get_by_id(cls: Type[T], doc_id: str) -> T | None:
         collection = _database[cls.get_collection_name()]
@@ -153,11 +150,7 @@ class NoSQLBaseDocument(BaseModel, ABC, Generic[T]):
                     "limit": limit,
                 }
             },
-            {
-                "$addFields": {
-                    "score": {"$meta": "vectorSearchScore"}
-                }
-            }
+            {"$addFields": {"score": {"$meta": "vectorSearchScore"}}},
         ]
 
         return list(collection.aggregate(pipeline))

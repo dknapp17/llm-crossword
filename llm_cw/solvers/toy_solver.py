@@ -15,9 +15,7 @@ class ToySolver(BaseSolver):
         clue: SolverClueInput,
     ) -> SolverAnswer:
         """Used to demonstrate toy example of filling in X for every answer."""
-        log_message(
-            f"Solving clue {clue.number} {clue.direction._value_}: {clue.text}"
-        )
+        log_message(f"Solving clue {clue.number} {clue.direction._value_}: {clue.text}")
         length = clue.length
         answer = "X" * length
         confidence = self.rng.random()

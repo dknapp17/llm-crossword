@@ -9,21 +9,14 @@ from llm_cw.solvers.solver import BaseSolver
 
 class LLMSolver(BaseSolver):
     def __init__(
-            self, 
-            config: SolverConfig, 
-            validator: BaseValidator, 
-            client: LLMClient
-        ):
+        self, config: SolverConfig, validator: BaseValidator, client: LLMClient
+    ):
         super().__init__(config, validator)
         self.client = client
         self.validator = validator
         self.prompt_builder = PromptBuilder()
 
-        self.retriever = (
-            ContextRetriever()
-            if config.retrieval
-            else None
-        )
+        self.retriever = ContextRetriever() if config.retrieval else None
 
     def _generate_answer(self, clue: SolverClueInput) -> SolverAnswer:
 
@@ -45,8 +38,6 @@ class LLMSolver(BaseSolver):
         return SolverAnswer(
             text=response.answer,
             length=clue.length,
-            positional_text={
-                i: letter for i, letter in enumerate(response.answer)
-            },
+            positional_text={i: letter for i, letter in enumerate(response.answer)},
             confidence=response.confidence,
         )

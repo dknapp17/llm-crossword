@@ -22,7 +22,6 @@ from llm_cw.ingestion.ingestion import (
 
 
 class TestCrosswordGridParser(unittest.TestCase):
-
     def setUp(self):
         self.parser = CrosswordGridParser()
 
@@ -55,15 +54,11 @@ class TestCrosswordGridParser(unittest.TestCase):
     # _extract_letter
     # -------------------------
     def test_extract_letter_letter_div(self):
-        cell = self.make_cell(
-            "<td><div class='letter'>A</div></td>"
-        )
+        cell = self.make_cell("<td><div class='letter'>A</div></td>")
         self.assertEqual(self.parser._extract_letter(cell), "A")
 
     def test_extract_letter_subst_div(self):
-        cell = self.make_cell(
-            "<td><div class='subst'>B</div></td>"
-        )
+        cell = self.make_cell("<td><div class='subst'>B</div></td>")
         self.assertEqual(self.parser._extract_letter(cell), "B")
 
     def test_extract_letter_none(self):
@@ -75,15 +70,11 @@ class TestCrosswordGridParser(unittest.TestCase):
     # _extract_clue_num
     # -------------------------
     def test_extract_clue_num_present(self):
-        cell = self.make_cell(
-            "<td><div class='num'>12</div></td>"
-        )
+        cell = self.make_cell("<td><div class='num'>12</div></td>")
         self.assertEqual(self.parser._extract_clue_num(cell), 12)
 
     def test_extract_clue_num_empty(self):
-        cell = self.make_cell(
-            "<td><div class='num'></div></td>"
-        )
+        cell = self.make_cell("<td><div class='num'></div></td>")
         self.assertIsNone(self.parser._extract_clue_num(cell))
 
     def test_extract_clue_num_missing(self):
@@ -94,9 +85,7 @@ class TestCrosswordGridParser(unittest.TestCase):
     # _parse_cell
     # -------------------------
     def test_parse_cell_black(self):
-        cell = self.make_cell(
-            "<td class='black'></td>"
-        )
+        cell = self.make_cell("<td class='black'></td>")
         result = self.parser._parse_cell(cell, 0, 0)
 
         self.assertTrue(result.isblack)
@@ -176,8 +165,8 @@ class TestCrosswordGridParser(unittest.TestCase):
         self.assertEqual(grid.squares[0][0].solution_text, "A")
         self.assertTrue(grid.squares[0][1].isblack)
 
-class TestCrosswordClueParser(unittest.TestCase):
 
+class TestCrosswordClueParser(unittest.TestCase):
     def setUp(self):
         self.parser = CrosswordClueAnswerParser()
 
@@ -388,6 +377,7 @@ class TestCrosswordClueParser(unittest.TestCase):
             AcrossDown.DOWN,
         )
 
+
 class FakeGrid:
     def __init__(self, squares):
         self.squares = squares
@@ -399,16 +389,17 @@ class FakeGrid:
 
 
 class TestExtractWordFromGrid(unittest.TestCase):
-
     def test_across_simple_word(self):
 
-        grid = FakeGrid([
+        grid = FakeGrid(
             [
-                CrosswordGridSquare(0, 0, False, "C"),
-                CrosswordGridSquare(0, 1, False, "A"),
-                CrosswordGridSquare(0, 2, False, "T"),
+                [
+                    CrosswordGridSquare(0, 0, False, "C"),
+                    CrosswordGridSquare(0, 1, False, "A"),
+                    CrosswordGridSquare(0, 2, False, "T"),
+                ]
             ]
-        ])
+        )
 
         length, positional = extract_word_from_grid(
             grid,
@@ -419,21 +410,26 @@ class TestExtractWordFromGrid(unittest.TestCase):
         )
 
         self.assertEqual(length, 3)
-        self.assertEqual(positional, {
-            "idx_0": "C",
-            "idx_1": "A",
-            "idx_2": "T",
-        })
+        self.assertEqual(
+            positional,
+            {
+                "idx_0": "C",
+                "idx_1": "A",
+                "idx_2": "T",
+            },
+        )
 
     def test_stops_at_black_square(self):
 
-        grid = FakeGrid([
+        grid = FakeGrid(
             [
-                CrosswordGridSquare(0, 0, False, "C"),
-                CrosswordGridSquare(0, 1, True, None),
-                CrosswordGridSquare(0, 2, False, "T"),
+                [
+                    CrosswordGridSquare(0, 0, False, "C"),
+                    CrosswordGridSquare(0, 1, True, None),
+                    CrosswordGridSquare(0, 2, False, "T"),
+                ]
             ]
-        ])
+        )
 
         length, positional = extract_word_from_grid(
             grid,
@@ -444,17 +440,17 @@ class TestExtractWordFromGrid(unittest.TestCase):
         )
 
         self.assertEqual(length, 1)
-        self.assertEqual(positional, {
-            "idx_0": "C"
-        })
+        self.assertEqual(positional, {"idx_0": "C"})
 
     def test_down_word(self):
 
-        grid = FakeGrid([
-            [CrosswordGridSquare(0, 0, False, "C")],
-            [CrosswordGridSquare(1, 0, False, "A")],
-            [CrosswordGridSquare(2, 0, False, "T")],
-        ])
+        grid = FakeGrid(
+            [
+                [CrosswordGridSquare(0, 0, False, "C")],
+                [CrosswordGridSquare(1, 0, False, "A")],
+                [CrosswordGridSquare(2, 0, False, "T")],
+            ]
+        )
 
         length, positional = extract_word_from_grid(
             grid,
@@ -465,17 +461,18 @@ class TestExtractWordFromGrid(unittest.TestCase):
         )
 
         self.assertEqual(length, 3)
-        self.assertEqual(positional, {
-            "idx_0": "C",
-            "idx_1": "A",
-            "idx_2": "T",
-        })
+        self.assertEqual(
+            positional,
+            {
+                "idx_0": "C",
+                "idx_1": "A",
+                "idx_2": "T",
+            },
+        )
 
     def test_single_cell_word(self):
 
-        grid = FakeGrid([
-            [CrosswordGridSquare(0, 0, False, "A")]
-        ])
+        grid = FakeGrid([[CrosswordGridSquare(0, 0, False, "A")]])
 
         length, positional = extract_word_from_grid(
             grid,
@@ -488,8 +485,8 @@ class TestExtractWordFromGrid(unittest.TestCase):
         self.assertEqual(length, 1)
         self.assertEqual(positional, {"idx_0": "A"})
 
-class TestConstructUrlFromDate(unittest.TestCase):
 
+class TestConstructUrlFromDate(unittest.TestCase):
     def test_construct_url_from_date(self):
         puzzle_date = datetime(2026, 4, 19)
 
@@ -502,7 +499,6 @@ class TestConstructUrlFromDate(unittest.TestCase):
 
 
 class TestConstructPuzzleDataFromDate(unittest.TestCase):
-
     def test_construct_puzzle_data_from_date(self):
         puzzle_date = datetime(2026, 4, 19)
 
@@ -530,7 +526,6 @@ class TestConstructPuzzleDataFromDate(unittest.TestCase):
 
 
 class TestToDocument(unittest.TestCase):
-
     def test_to_document(self):
         clue = SolverClueInput(
             number=1,
@@ -548,7 +543,7 @@ class TestToDocument(unittest.TestCase):
                 "idx_1": "N",
                 "idx_2": "I",
             },
-            confidence=1.0
+            confidence=1.0,
         )
 
         puzzle_data = CrosswordPuzzleData(
@@ -582,5 +577,7 @@ class TestToDocument(unittest.TestCase):
             document.puzzle_data,
             puzzle_data,
         )
+
+
 if __name__ == "__main__":
     unittest.main()

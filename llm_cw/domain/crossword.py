@@ -16,12 +16,14 @@ class CrosswordClue:
     across_down: AcrossDown
     clue_num: int
 
+
 @dataclass
 class ExolveClue:
     index: str
     clue_text: str
     answer_length: int
     positional_constraints: dict[int, str]  # ex: {0: C} for C _ _
+
 
 @dataclass
 class ExolveAnswer:
@@ -36,21 +38,16 @@ class ExolveAnswer:
         return cls(
             answer_text=text,
             answer_length=len(text),
-            positional_text={
-                i: letter for i, letter in enumerate(text)
-            },
+            positional_text={i: letter for i, letter in enumerate(text)},
         )
 
     @classmethod
     def from_dict(cls, positional_text: dict[int, str]) -> "ExolveAnswer":
         positional_text = {
-            int(i): letter.upper()
-            for i, letter in positional_text.items()
+            int(i): letter.upper() for i, letter in positional_text.items()
         }
 
-        answer_text = "".join(
-            positional_text[i] for i in sorted(positional_text)
-        )
+        answer_text = "".join(positional_text[i] for i in sorted(positional_text))
 
         return cls(
             answer_text=answer_text,
@@ -58,22 +55,26 @@ class ExolveAnswer:
             positional_text=positional_text,
         )
 
+
 @dataclass
 class CrosswordAnswer:
     text: str
     across_down: AcrossDown
     clue_num: int
 
+
 @dataclass
 class CrosswordClueAnswerPair:
     crossword_clue: CrosswordClue
     crossword_answer: CrosswordAnswer
 
-@dataclass 
+
+@dataclass
 class CrosswordPuzzleData:
     puzzle_date: datetime
     puzzle_dow: int
     puzzle_url: str
+
 
 # Solver objects
 @dataclass
@@ -81,6 +82,7 @@ class SolverConfig:
     model: str  # ex: "Default"
     retrieval: bool = False  # for RAG
     solver_seed: int = 42  # default seed for reproducibility
+
 
 @dataclass
 class SolverClueInput:
@@ -100,6 +102,7 @@ class SolverAnswer:
 
 
 # Grid objects
+
 
 @dataclass
 class CrosswordGridSquare:
@@ -134,4 +137,4 @@ class CrosswordGrid:
         return self.squares[row][col]
 
     def get_by_clue_num(self, clue_num: int) -> CrosswordGridSquare:
-        return self._by_clue_num.get(clue_num,"")
+        return self._by_clue_num.get(clue_num, "")

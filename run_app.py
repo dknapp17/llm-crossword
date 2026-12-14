@@ -95,7 +95,6 @@ try:
         if puzzle_complete:
             log_message("All squares are filled in!")
 
-
         page.pause()
 
         browser.close()

@@ -9,7 +9,6 @@ from llm_cw.domain.validator import AnswerValidator
 
 
 class BaseSolver(ABC):
-
     def __init__(
         self,
         config: SolverConfig,
@@ -27,7 +26,7 @@ class BaseSolver(ABC):
 
         is_valid = self.validator.validate(clue, answer)
 
-        answer.text = '' * clue.length if not is_valid else answer.text
+        answer.text = "" * clue.length if not is_valid else answer.text
 
         return answer
 
@@ -37,5 +36,3 @@ class BaseSolver(ABC):
         clue: SolverClueInput,
     ) -> SolverAnswer:
         pass
-
-
