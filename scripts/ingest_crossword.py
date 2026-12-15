@@ -42,7 +42,7 @@ def main():
 
                 print(f"Inserted {len(docs)} documents")
                 total_docs += len(docs)
-                time.sleep(5)
+                time.sleep(2)
 
             except Exception as e:
                 print(f"\n❌ Failed ingestion for {puzzle_date.date()}")
