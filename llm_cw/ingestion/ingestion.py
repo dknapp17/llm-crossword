@@ -326,6 +326,8 @@ def build_docs(
         )
 
         solver_clue_input = SolverClueInput(
+            number=clue_num,
+            direction=pair.crossword_clue.across_down,
             text=pair.crossword_clue.text,
             length=length,
             positional_constraints={},

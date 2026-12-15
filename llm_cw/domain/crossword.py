@@ -90,14 +90,14 @@ class SolverClueInput:
     direction: AcrossDown
     text: str  # ex: Feline
     length: int  # ex: 3
-    positional_constraints: dict[int, str]  # ex: {0: C} for C _ _
+    positional_constraints: dict[str, str]  # ex: {0: C} for C _ _
 
 
 @dataclass
 class SolverAnswer:
     text: str  # ex: DEADHEAT
     length: int
-    positional_text: dict[int, str]  # ex: {0: D, 1: E, 2: A, 3: D}
+    positional_text: dict[str, str]  # ex: {0: D, 1: E, 2: A, 3: D}
     confidence: float = 0.0
 
 
