@@ -11,3 +11,7 @@ wheels/
 
 .env
 llm_cw/eval/eval_dataset.json
+
+# notebooks
+*.ipynb_checkpoints
+*.ipynb
