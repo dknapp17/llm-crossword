@@ -15,3 +15,6 @@ llm_cw/eval/eval_dataset.json
 # notebooks
 *.ipynb_checkpoints
 *.ipynb
+
+# one off or maintenance scripts
+scripts/delete_docs.py
